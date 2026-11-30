@@ -1,0 +1,14 @@
+.custom-cursor{position:fixed;inset:0;z-index:10000;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s;contain:layout style;--cursor-size:38px;--cursor-fill:transparent;--cursor-border:#ff793fa6;--cursor-dot-size:7px}
+.custom-cursor[data-visible=true]{opacity:1;visibility:visible}
+.custom-cursor-dot,.custom-cursor-ring{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;pointer-events:none}
+.custom-cursor-dot{z-index:2}.custom-cursor-dot>i{position:absolute;left:0;top:0;width:var(--cursor-dot-size);height:var(--cursor-dot-size);border-radius:50%;background:#ff6a2b;box-shadow:0 0 0 1px #10101033,0 0 9px #ff6a2b1a;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .2s}
+.custom-cursor-shape{position:absolute;left:0;top:0;display:grid;place-items:center;width:var(--cursor-size);height:var(--cursor-size);border:1px solid var(--cursor-border);border-radius:50%;background:var(--cursor-fill);box-shadow:0 0 0 1px #0000000a;transform:translate(-50%,-50%) scale(1);transition:width .3s cubic-bezier(.16,1,.3,1),height .3s cubic-bezier(.16,1,.3,1),background .25s,border-color .25s,transform .2s;pointer-events:none}
+.custom-cursor-label{font-family:'DM Sans',Arial,sans-serif;font-size:10px;line-height:1;letter-spacing:.08em;text-transform:uppercase;font-weight:650;color:#17100b;opacity:0;transform:translateY(3px);transition:opacity .2s,transform .3s cubic-bezier(.16,1,.3,1);user-select:none}
+.custom-cursor[data-mode=link]{--cursor-size:54px;--cursor-fill:#ff6a2b12;--cursor-border:#ff793fe0;--cursor-dot-size:5px}
+.custom-cursor[data-mode=view],.custom-cursor[data-mode=play]{--cursor-size:78px;--cursor-fill:#ff7339;--cursor-border:#ffffff70}
+.custom-cursor[data-mode=view] .custom-cursor-dot>i,.custom-cursor[data-mode=play] .custom-cursor-dot>i{opacity:0}
+.custom-cursor[data-mode=view] .custom-cursor-label,.custom-cursor[data-mode=play] .custom-cursor-label{opacity:1;transform:translateY(0)}
+.custom-cursor[data-pressed=true] .custom-cursor-shape{transform:translate(-50%,-50%) scale(.83)}
+.custom-cursor[data-pressed=true] .custom-cursor-dot>i{width:4px;height:4px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){html.custom-cursor-active,html.custom-cursor-active body,html.custom-cursor-active body *{cursor:none!important}}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce),(forced-colors:active){.custom-cursor{display:none!important}}

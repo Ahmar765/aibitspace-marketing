@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.zip
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+build-checks/
+.npm-cache/
+.repo-tools/
+playwright-report/
+test-results/
+*.log
